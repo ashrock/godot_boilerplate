@@ -17,6 +17,9 @@ var time_scale: float = 1.0
 
 # ==================== INITIALIZATION ====================
 func _ready() -> void:
+	# The app going to the background pauses every gameplay timer (Platform SDK, "How it fits Tenkai's structure")
+	Platform.paused.connect(pauseAll)
+	Platform.resumed.connect(resumeAll)
 	print("TimerManager: Initialized")
 
 # ==================== TIMER REGISTRATION ====================

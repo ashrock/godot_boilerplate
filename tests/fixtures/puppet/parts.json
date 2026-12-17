@@ -1,0 +1,38 @@
+{
+ "store_scale": 3,
+ "parts": {
+  "body": {
+   "file": "body.png",
+   "pivot": [
+    12,
+    45
+   ],
+   "at": [
+    0,
+    -10
+   ]
+  },
+  "leg": {
+   "file": "leg.png",
+   "pivot": [
+    6,
+    3
+   ],
+   "at": [
+    1,
+    -10
+   ]
+  },
+  "foot": {
+   "file": "leg.png",
+   "pivot": [
+    6,
+    27
+   ],
+   "at": [
+    1,
+    -2
+   ]
+  }
+ }
+}

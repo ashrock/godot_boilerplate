@@ -1,0 +1,14 @@
+{
+  "id": "template-game",
+  "version": "0.1.0",
+  "engine": "4.7.2-web-st-1",
+  "sdk": "1.0.0",
+  "minShellRuntime": "1.0.0",
+  "orientation": "portrait",
+  "fullscreen": false,
+  "exitButton": false,
+  "ageRating": "4+",
+  "sizeBytes": 0,
+  "sha256": "",
+  "universalLink": ""
+}

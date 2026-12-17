@@ -2,3 +2,5 @@
 .godot/
 /android/
 /demo/
+/build/
+/.template-backup/

@@ -10,26 +10,39 @@ config_version=5
 
 [application]
 
-config/name="Godot Boilerplate"
-config/description="A professional Godot 4.x game architecture boilerplate with singleton managers, lifecycle patterns, and signal-driven communication."
-config/version="1.0.0"
+config/name="EMPANADA Game Template"
+config/description="The starting point for every EMPANADA mini game: Tenkai Clash's structure, the Platform SDK and the locked web settings."
+config/version="0.1.0"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="template-game"
 run/main_scene="res://scenes/components/ExampleComponent/ExampleComponent.tscn"
-config/features=PackedStringArray("4.5", "Forward Plus")
-config/icon="uid://c0xj3r0rcjojf"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.png"
+boot_splash/bg_color=Color(0.078, 0.102, 0.247, 1)
+boot_splash/image="res://resources/branding/splash.png"
+boot_splash/fullsize=false
+boot_splash/use_filter=true
 
 [autoload]
 
+Platform="*res://addons/platform_sdk/Platform.gd"
+Constants="*res://scripts/Constants.gd"
 EventBus="*res://scripts/systems/managers/EventBus.gd"
 GameStateManager="*res://scripts/systems/managers/GameStateManager.gd"
 TimerManager="*res://scripts/systems/managers/TimerManager.gd"
-AudioManager="*res://scripts/systems/managers/AudioManager.gd"
-Constants="*res://scripts/Constants.gd"
+AudioManager="*res://addons/empanada_kit/AudioManager/AudioManager.gd"
+SaveManager="*res://scripts/systems/managers/SaveManager.gd"
+SettingsManager="*res://scripts/systems/managers/SettingsManager.gd"
+SafeAreaManager="*res://scripts/systems/managers/SafeAreaManager.gd"
+ExtraActions="*res://scripts/systems/managers/ExtraActions.gd"
 
 [display]
 
-window/size/viewport_width=1280
-window/size/viewport_height=720
+window/size/viewport_width=720
+window/size/viewport_height=1280
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
 
 [global_group]
 
@@ -38,6 +51,17 @@ Enemy=""
 Collectible=""
 UI=""
 
+[gui]
+
+theme/custom="res://resources/theme/default_theme.tres"
+
+[physics]
+
+common/max_physics_steps_per_frame=3
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

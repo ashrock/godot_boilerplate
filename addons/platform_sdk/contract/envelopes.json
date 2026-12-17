@@ -1,0 +1,38 @@
+{
+  "_about": "Sample messages for the Platform bridge (SDK 1.0.0). getPlayer's age_band is child, teen or adult: the Profile API's words (Gameliel, 2026-11-23); exact ages still open. The game's tests and the app's tests both read this file: every 'valid' message must pass, every 'invalid' one must be refused. Change it only together with both halves.",
+  "valid": [
+    { "v": 1, "id": "1", "type": "init", "payload": { "sdk": "1.0.0" } },
+    { "v": 1, "id": "1", "type": "init", "ok": true, "payload": { "player_id": "p-123", "locale": "en", "safe_area": { "top": 88, "bottom": 34, "left": 0, "right": 0 }, "host": "1.0.0" } },
+    { "v": 1, "id": "2", "type": "getPlayer", "payload": {} },
+    { "v": 1, "id": "2", "type": "getPlayer", "ok": true, "payload": { "id": "p-123", "display_name": "Sample Player", "age_band": "adult" } },
+    { "v": 1, "id": "2", "type": "getPlayer", "ok": false, "error": { "code": "NOT_ALLOWED", "message": "the player said no" } },
+    { "v": 1, "id": "3", "type": "save", "payload": { "slot": "main", "data": { "level": 3 } } },
+    { "v": 1, "id": "3", "type": "save", "ok": true, "payload": {} },
+    { "v": 1, "id": "4", "type": "load", "payload": { "slot": "main" } },
+    { "v": 1, "id": "4", "type": "load", "ok": true, "payload": { "data": { "level": 3 } } },
+    { "v": 1, "id": "5", "type": "submitScore", "payload": { "board": "high_score", "value": 120 } },
+    { "v": 1, "id": "5", "type": "submitScore", "ok": true, "payload": { "rank": 4 } },
+    { "v": 1, "id": "6", "type": "purchase", "payload": { "sku": "coins_100" } },
+    { "v": 1, "id": "6", "type": "purchase", "ok": false, "error": { "code": "CANCELLED", "message": "the player closed the store sheet" } },
+    { "v": 1, "id": "7", "type": "share", "payload": { "text": "TKC1:abc" } },
+    { "v": 1, "id": "7", "type": "share", "ok": true, "payload": { "shared": true } },
+    { "v": 1, "id": "8", "type": "track", "payload": { "event": "level_complete", "props": { "level": 3 } } },
+    { "v": 1, "id": "9", "type": "exit", "payload": { "result": { "score": 120 } } },
+    { "v": 1, "id": "10", "type": "load", "ok": false, "error": { "code": "TIMEOUT", "message": "no reply in 10 s" } },
+    { "v": 1, "type": "paused" },
+    { "v": 1, "type": "resumed" },
+    { "v": 1, "type": "back_requested" }
+  ],
+  "invalid": [
+    { "v": 2, "id": "1", "type": "init", "payload": {} },
+    { "v": 1, "id": "1", "type": "get_player", "payload": {} },
+    { "v": 1, "id": "1", "type": "init" },
+    { "v": 1, "id": 1, "type": "init", "payload": {} },
+    { "v": 1, "type": "init", "payload": {} },
+    { "v": 1, "type": "crashed" },
+    { "v": 1, "id": "1", "type": "save", "ok": "yes", "payload": {} },
+    { "v": 1, "id": "1", "type": "save", "ok": false, "error": { "code": "OOPS", "message": "x" } },
+    { "v": 1, "id": "1", "type": "save", "ok": false },
+    { "v": 1, "id": "1", "type": "load", "ok": true }
+  ]
+}

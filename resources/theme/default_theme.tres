@@ -1,0 +1,16 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontVariation" path="res://resources/fonts/Title.tres" id="1_k5ytv"]
+[ext_resource type="FontVariation" path="res://resources/fonts/NunitoBlack.tres" id="2_ltdrk"]
+
+[resource]
+default_font = ExtResource("2_ltdrk")
+default_font_size = 18
+Title/base_type = &"Label"
+Title/colors/font_outline_color = Color(0.043137256, 0.05490196, 0.12156863, 1)
+Title/colors/font_shadow_color = Color(0.043137256, 0.05490196, 0.12156863, 1)
+Title/constants/outline_size = 8
+Title/constants/shadow_offset_x = 0
+Title/constants/shadow_offset_y = 3
+Title/font_sizes/font_size = 30
+Title/fonts/font = ExtResource("1_k5ytv")
