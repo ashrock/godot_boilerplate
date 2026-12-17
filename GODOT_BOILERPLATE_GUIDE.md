@@ -240,7 +240,7 @@ func getItems() -> Array[Node]:
 
 EventBus="*res://scripts/systems/managers/EventBus.gd"
 GameStateManager="*res://scripts/systems/managers/GameStateManager.gd"
-AudioManager="*res://scripts/systems/managers/AudioManager.gd"
+AudioManager="*res://addons/empanada_kit/AudioManager/AudioManager.gd"
 TimerManager="*res://scripts/systems/managers/TimerManager.gd"
 Constants="*res://scripts/systems/managers/Constants.gd"
 ```
@@ -1348,7 +1348,7 @@ enum Rarity { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
 @export_multiline var description: String = ""
 
 # ==================== VISUAL PROPERTIES ====================
-@export var icon: Texture2D = preload("res://icon.svg")
+@export var icon: Texture2D = preload("res://icon.png")
 @export var color: Color = Color.WHITE
 
 # ==================== GAMEPLAY PROPERTIES ====================
@@ -2252,7 +2252,7 @@ var timeout: float = 2.0  # Set timeout to 2.0
 ### File Header Template
 
 ```gdscript
-# File: scripts/systems/managers/AudioManager.gd
+# File: addons/empanada_kit/AudioManager/AudioManager.gd
 # DOCU: Manages game audio playback with pooling and spatial audio support
 # Responsibilities:
 # - Play SFX with automatic pooling

@@ -1,13 +1,47 @@
-# File: scripts/systems/managers/Constants.gd
-# DOCU: Game constants and configuration values
-# Single source of truth for game balance and settings
-# Last Updated At: 2026-07-22
-# @author Godot Boilerplate
+# File: scripts/Constants.gd
+# DOCU: Values many scripts share: the version, the debug flag, shared timings, the colour palette and physics
+# layers. Game content (stats, costs, odds) lives in Resources; a value one script uses is a const in that script.
+# Shared gameplay defaults retained for Godot Boilerplate compatibility.
+# Last Updated At: 2026-11-11
+# @author Tenkai
 extends Node
 
 # ==================== VERSION ====================
-const VERSION: String = "1.0.0"
-const DEBUG_MODE: bool = false
+const VERSION: String = "0.1.0"
+const DEBUG_MODE: bool = true  # pre-production: debug readouts on; set false for release
+
+# ==================== UI TIMING ====================
+const NOTIFICATION_DURATION: float = 3.0
+const FADE_IN_DURATION: float = 0.5
+const FADE_OUT_DURATION: float = 0.5
+
+# ==================== EMPANADA PALETTE ====================
+# The Pop-up Arena look (super-app style guide). A game may add its own colours below; keep these for shared UI.
+const INK: Color = Color("#0b0e1f")       # every outline, drop shadow and text stroke
+const NAVY: Color = Color("#141a3f")      # backgrounds
+const PANEL: Color = Color("#22286a")     # dark cards and rows
+const BLUE: Color = Color("#3c8cf5")      # pop-up panels
+const YELLOW: Color = Color("#ffd84d")    # main actions, highlights, coins
+const GREEN: Color = Color("#63f08a")     # confirm, start, success
+const RED: Color = Color("#ff6b6b")       # close, cancel
+const PINK: Color = Color("#ff9fcb")      # the player
+const PURPLE: Color = Color("#8a3ffc")    # special
+const MUTED: Color = Color("#aeb6f0")     # secondary text
+
+# Roles the example component reads; point them at the palette
+const COLOR_PRIMARY: Color = BLUE
+const COLOR_SECONDARY: Color = PINK
+const COLOR_SUCCESS: Color = GREEN
+const COLOR_WARNING: Color = YELLOW
+const COLOR_DANGER: Color = RED
+const COLOR_INFO: Color = MUTED
+
+# ==================== LAYERS (Physics & Render) ====================
+const LAYER_PLAYER: int = 1
+const LAYER_ENEMY: int = 2
+const LAYER_COLLECTIBLE: int = 4
+const LAYER_TERRAIN: int = 8
+const LAYER_PROJECTILE: int = 16
 
 # ==================== CORE GAMEPLAY ====================
 const MAX_HEALTH: int = 100
@@ -24,26 +58,6 @@ const GRID_SNAP_ENABLED: bool = false
 const GAME_START_DELAY: float = 1.0
 const RESPAWN_TIME: float = 3.0
 const INVINCIBILITY_DURATION: float = 2.0
-
-# ==================== UI ====================
-const NOTIFICATION_DURATION: float = 3.0
-const FADE_IN_DURATION: float = 0.5
-const FADE_OUT_DURATION: float = 0.5
-
-# ==================== COLOR PALETTE ====================
-const COLOR_PRIMARY: Color = Color(0.2, 0.6, 1.0)
-const COLOR_SECONDARY: Color = Color(1.0, 0.4, 0.2)
-const COLOR_SUCCESS: Color = Color(0.2, 0.8, 0.3)
-const COLOR_WARNING: Color = Color(1.0, 0.8, 0.0)
-const COLOR_DANGER: Color = Color(0.9, 0.2, 0.2)
-const COLOR_INFO: Color = Color(0.5, 0.7, 1.0)
-
-# ==================== LAYERS (Physics & Render) ====================
-const LAYER_PLAYER: int = 1
-const LAYER_ENEMY: int = 2
-const LAYER_COLLECTIBLE: int = 4
-const LAYER_TERRAIN: int = 8
-const LAYER_PROJECTILE: int = 16
 
 # ==================== DIFFICULTY SETTINGS ====================
 const DIFFICULTY_SETTINGS: Dictionary = {
@@ -64,13 +78,7 @@ const DIFFICULTY_SETTINGS: Dictionary = {
 	}
 }
 
-# ==================== SAVE/LOAD ====================
-const SAVE_FILE_PATH: String = "user://savegame.dat"
 const AUTO_SAVE_INTERVAL: float = 60.0  # seconds
-
-# ==================== INITIALIZATION ====================
-func _ready() -> void:
-	print("Constants: Initialized (Version %s)" % VERSION)
 
 # ==================== HELPER METHODS ====================
 # DOCU: Get difficulty multiplier

@@ -17,7 +17,7 @@ enum Rarity { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
 @export_multiline var description: String = ""
 
 # ==================== VISUAL PROPERTIES ====================
-@export var icon: Texture2D = preload("res://icon.svg")
+@export var icon: Texture2D = preload("res://icon.png")
 @export var color: Color = Color.WHITE
 
 # ==================== GAMEPLAY PROPERTIES ====================

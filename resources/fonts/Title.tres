@@ -1,0 +1,8 @@
+[gd_resource type="FontVariation" format=3]
+
+[ext_resource type="FontFile" path="res://resources/fonts/LilitaOne-Regular.ttf" id="1_xh1i4"]
+[ext_resource type="FontVariation" path="res://resources/fonts/NunitoBlack.tres" id="2_2c58t"]
+
+[resource]
+fallbacks = Array[Font]([ExtResource("2_2c58t")])
+base_font = ExtResource("1_xh1i4")

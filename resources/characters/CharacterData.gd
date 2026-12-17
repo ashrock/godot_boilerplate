@@ -18,7 +18,7 @@ enum CharacterClass { WARRIOR, MAGE, ROGUE, RANGER }
 @export_multiline var description: String = ""
 
 # ==================== VISUAL PROPERTIES ====================
-@export var sprite_texture: Texture2D = preload("res://icon.svg")
+@export var sprite_texture: Texture2D = preload("res://icon.png")
 @export var portrait: Texture2D
 @export var sprite_scale: Vector2 = Vector2.ONE
 @export var color_tint: Color = Color.WHITE
